@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shivam Sonu | Class 9 Student</title>
+  <title>Shivam Sonu | Academic &amp; Technical Portfolio</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,12 +12,14 @@
   <div class="topbar">
     <div class="container topbar-inner">
       <div>Hazaribagh, Jharkhand, India</div>
-      <div>
+      <div class="topbar-links">
         <a href="mailto:shivamsonuonlive@gmail.com">shivamsonuonlive@gmail.com</a>
-        &nbsp;·&nbsp;
+        <span>·</span>
         <a href="https://github.com/Shivam-Sonu24" target="_blank" rel="noopener noreferrer">GitHub</a>
-        &nbsp;·&nbsp;
+        <span>·</span>
         <a href="https://leetcode.com/u/shivamsonu/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+        <span>·</span>
+        <a href="#" data-coming-soon="YouTube" aria-label="YouTube channel coming soon">YouTube</a>
       </div>
     </div>
   </div>
@@ -27,12 +29,13 @@
     <div class="container">
       <nav>
         <a href="#" class="logo"><span class="logo-dot">S</span>Shivam Sonu</a>
-        <div class="nav-links">
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+        <div class="nav-links" id="navLinks">
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#practice">Practice</a>
           <a href="#projects">Projects</a>
-          <a href="#hobbies">Hobbies</a>
+          <a href="#hobbies">Interests</a>
           <a href="#contact">Contact</a>
         </div>
       </nav>
@@ -45,14 +48,15 @@
       <div class="hero-card">
         <div>
           <div class="hero-eyebrow">Hi, I'm Shivam Sonu,</div>
-          <h1>A Class 9 Student &amp; Coding Enthusiast</h1>
+          <h1>A Student Focused on Quantitative &amp; Computational Craft</h1>
           <p>
-            15-year-old Secondary School Student learning Python and C++, enjoying Mathematics,
-            solving problems on LeetCode, and exploring video editing.
+            Student from Hazaribagh working across Python, C++, structured problem solving,
+            clean front-end interfaces, and visual editing.
           </p>
           <div class="hero-btns">
-            <a href="https://github.com/Shivam-Sonu24" target="_blank" rel="noopener noreferrer" class="btn btn-white">GitHub Profile →</a>
+            <a href="https://github.com/Shivam-Sonu24" target="_blank" rel="noopener noreferrer" class="btn btn-white">GitHub →</a>
             <a href="https://leetcode.com/u/shivamsonu/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LeetCode</a>
+            <a href="#" data-coming-soon="YouTube" class="btn btn-ghost">YouTube (Soon)</a>
           </div>
         </div>
         <div class="hero-media">
@@ -65,18 +69,22 @@
 
     <!-- About Me -->
     <section id="about">
-      <div class="section-tag">About Me</div>
-      <h2 class="section-title">Learning with Structure &amp; Curiosity</h2>
+      <div class="section-tag">Overview</div>
+      <h2 class="section-title">Disciplined Inquiry Over Shortcuts</h2>
       <div class="card">
         <p style="margin-bottom: 12px;">
-          I am a 15-year-old Class 9 Secondary School Student from Hazaribagh, Jharkhand. I enjoy
-          approaching technology the same way I approach mathematics—breaking complex ideas down
-          into clear, logical steps.
+          I am a student based in Hazaribagh, Jharkhand, approaching technical work with the same
+          patience I bring to mathematical reasoning: establishing definitions, testing edge
+          cases, and documenting what actually holds up.
+        </p>
+        <p style="margin-bottom: 12px;">
+          My core foundation sits in Python for scripting and algorithmic drills, complemented by
+          ongoing study in C++ to build stronger mental models of memory, control flow, and
+          compilation.
         </p>
         <p>
-          I have built a strong foundation in Python, am actively learning C++, and regularly
-          practice problem-solving on LeetCode alongside building consistent daily habits in typing
-          and video editing.
+          Beyond code, I invest time in deliberate typing accuracy, structured note-taking, and
+          clear visual presentation so ideas remain easy to verify.
         </p>
       </div>
     </section>
@@ -84,33 +92,47 @@
     <!-- Skills -->
     <section id="skills">
       <div class="section-tag">Capabilities</div>
-      <h2 class="section-title">Skills &amp; Tools</h2>
-      <p class="section-sub">Technical and creative areas I actively learn and work with.</p>
+      <h2 class="section-title">Technical &amp; Creative Foundations</h2>
+      <p class="section-sub">
+        Tools and disciplines I use regularly to prototype ideas, verify logic, and communicate clearly.
+      </p>
       <div class="grid-3">
         <div class="card">
-          <h3>Programming</h3>
-          <p>Strong command of Python fundamentals for logic and scripting, while progressing steadily in C++.</p>
+          <h3>Languages &amp; Logic</h3>
+          <p>
+            Writing readable scripts, working through data structures, and building comfort with
+            lower-level semantics in C++.
+          </p>
           <div class="tags">
             <span class="tag tag-red">Python</span>
-            <span class="tag">C++ (Learning)</span>
+            <span class="tag">C++ (In Progress)</span>
+            <span class="tag">Algorithmic Thinking</span>
           </div>
         </div>
         <div class="card">
-          <h3>Web &amp; Workflow</h3>
-          <p>Building clean static web pages and managing code reliably with modern tools.</p>
+          <h3>Interface &amp; Tooling</h3>
+          <p>
+            Structuring semantic static pages, organizing multi-file assets, and maintaining clean
+            versioned repositories.
+          </p>
           <div class="tags">
-            <span class="tag">HTML &amp; CSS</span>
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
             <span class="tag">JavaScript</span>
             <span class="tag">VS Code</span>
             <span class="tag">GitHub</span>
           </div>
         </div>
         <div class="card">
-          <h3>Creative Media</h3>
-          <p>Practical video editing skills focused on pacing, clarity, and neat visual presentation.</p>
+          <h3>Editorial &amp; Media</h3>
+          <p>
+            Shaping pacing, hierarchy, and visual clarity so technical explanations and short-form
+            edits stay focused.
+          </p>
           <div class="tags">
             <span class="tag tag-red">Video Editing</span>
-            <span class="tag">Visual Presentation</span>
+            <span class="tag">Technical Writing</span>
+            <span class="tag">YouTube (Planned)</span>
           </div>
         </div>
       </div>
@@ -119,21 +141,30 @@
     <!-- Practice -->
     <section id="practice">
       <div class="section-tag">Consistency</div>
-      <h2 class="section-title">Daily Practice &amp; Learning Log</h2>
+      <h2 class="section-title">Deliberate Practice</h2>
+      <p class="section-sub">
+        Progress here is measured by repeatability—small, verifiable habits maintained over time.
+      </p>
       <div class="grid-2">
         <div class="card">
-          <h3>LeetCode Problem Solving</h3>
-          <p>Staying active on LeetCode to sharpen algorithmic thinking, edge-case handling, and mathematical reasoning.</p>
+          <h3>LeetCode Problem Sets</h3>
+          <p>
+            Practicing analytical decomposition, boundary conditions, and time-complexity trade-offs
+            through regular problem solving.
+          </p>
           <div style="margin-top: 16px;">
-            <a href="https://leetcode.com/u/shivamsonu/" target="_blank" rel="noopener noreferrer" class="btn btn-red">View LeetCode</a>
+            <a href="https://leetcode.com/u/shivamsonu/" target="_blank" rel="noopener noreferrer" class="btn btn-red">Open LeetCode</a>
           </div>
         </div>
         <div class="card">
-          <h3>TypingClub (600 Lessons)</h3>
-          <p>Progressing steadily through TypingClub's 600-lesson curriculum with an accuracy-first approach for faster typing.</p>
+          <h3>TypingClub Curriculum</h3>
+          <p>
+            Advancing through a 600-lesson progression with strict emphasis on posture, accuracy,
+            and zero-look consistency.
+          </p>
           <div class="tags">
-            <span class="tag">600-Lesson Track</span>
-            <span class="tag">In Progress</span>
+            <span class="tag">600 Lessons</span>
+            <span class="tag">Accuracy First</span>
           </div>
         </div>
       </div>
@@ -141,30 +172,58 @@
 
     <!-- Projects -->
     <section id="projects">
-      <div class="section-tag">Work</div>
-      <h2 class="section-title">Projects</h2>
-      <p class="section-sub">Links are kept as placeholders (#) and will be updated as upgrades go live.</p>
+      <div class="section-tag">Selected Work</div>
+      <h2 class="section-title">Builds &amp; Upcoming Releases</h2>
+      <p class="section-sub">
+        A mix of active browser utilities and staged slots for upcoming publications.
+      </p>
+      <div class="filter-bar" role="group" aria-label="Filter projects">
+        <button type="button" class="chip active" data-filter="all">All</button>
+        <button type="button" class="chip" data-filter="web">Web</button>
+        <button type="button" class="chip" data-filter="code">Python / C++</button>
+        <button type="button" class="chip" data-filter="media">YouTube</button>
+      </div>
       <div class="grid-2">
-        <div class="card">
-          <h3>Advanced Binary Calculator</h3>
-          <p>Number system converter and bitwise calculator currently being upgraded with refined features and UI.</p>
+        <div class="card project-card" data-category="web">
+          <h3>Binary &amp; Number Toolkit</h3>
+          <p>
+            Browser-based base conversion and bitwise exploration utility being refined for cleaner
+            state handling and UI polish.
+          </p>
           <div class="tags">
             <span class="tag">HTML / CSS / JS</span>
-            <span class="tag">Upgrade Planned</span>
+            <span class="tag">Refinement Stage</span>
           </div>
           <div style="margin-top: 16px;">
-            <a href="#" class="btn btn-red">Link Coming Soon</a>
+            <a href="#" data-coming-soon="Binary Toolkit link" class="btn btn-red">Link Coming Soon</a>
           </div>
         </div>
-        <div class="card">
-          <h3>Upcoming Project Slot</h3>
-          <p>Reserved for future Python, C++, or web utility projects as I continue learning and publishing on GitHub.</p>
+        <div class="card project-card" data-category="code">
+          <h3>Computational Mini-Tools</h3>
+          <p>
+            Planned repository slot for self-contained Python and C++ utilities focused on clarity,
+            tests, and documentation.
+          </p>
           <div class="tags">
             <span class="tag">Python / C++</span>
-            <span class="tag">Planned</span>
+            <span class="tag">Staged</span>
           </div>
           <div style="margin-top: 16px;">
-            <a href="#" class="btn btn-red">Coming Soon</a>
+            <a href="#" data-coming-soon="Practice Scripts link" class="btn btn-red">Coming Soon</a>
+          </div>
+        </div>
+        <div class="card project-card" data-category="media">
+          <h3>YouTube Channel</h3>
+          <p>
+            Upcoming video archive for walkthroughs, mathematical intuition, and edited learning
+            notes once the channel launches.
+          </p>
+          <div class="tags">
+            <span class="tag tag-red">YouTube</span>
+            <span class="tag">Pre-Launch</span>
+          </div>
+          <div style="margin-top: 16px;">
+            <a href="#" data-coming-soon="YouTube channel" class="btn btn-red">Channel Coming Soon</a>
           </div>
         </div>
       </div>
@@ -172,26 +231,28 @@
 
     <!-- Hobbies & Goals -->
     <section id="hobbies">
-      <div class="section-tag">Personal Side</div>
-      <h2 class="section-title">Hobbies &amp; Future Goals</h2>
+      <div class="section-tag">Perspective</div>
+      <h2 class="section-title">Interests &amp; Long-Term Standards</h2>
       <div class="grid-2">
         <div class="card">
-          <h3>Hobbies &amp; Interests</h3>
-          <p>Activities I enjoy outside formal coursework that keep my thinking sharp:</p>
+          <h3>Intellectual Pursuits</h3>
+          <p style="margin-bottom: 12px;">
+            Areas that keep pattern recognition sharp outside standard coursework:
+          </p>
           <div class="tags">
             <span class="tag tag-red">Mathematics &amp; Proofs</span>
             <span class="tag">Chess</span>
             <span class="tag">Reading</span>
             <span class="tag">Logic Puzzles</span>
-            <span class="tag">Coding Experiments</span>
+            <span class="tag">Systems Experiments</span>
           </div>
         </div>
         <div class="card">
-          <h3>Long-Term Goal</h3>
+          <h3>Direction</h3>
           <p>
-            My goal is to grow into a disciplined, thoughtful, and dependable individual—continuing
-            to strengthen my technical craft, ethical judgment, and adaptability while keeping my
-            specific career path open.
+            My aim is to build durable intellectual habits—honest documentation, calm debugging,
+            and strong fundamentals—so whatever technical or academic track I pursue later starts
+            from solid ground.
           </p>
         </div>
       </div>
@@ -199,16 +260,29 @@
 
     <!-- Contact -->
     <section id="contact">
-      <div class="section-tag">Contact</div>
-      <h2 class="section-title">Send a Message</h2>
+      <div class="section-tag">Correspondence</div>
+      <h2 class="section-title">Get in Touch</h2>
       <div class="contact-grid">
         <div class="card">
-          <h3>Direct Links</h3>
-          <p style="margin-bottom: 14px;">Reach out for feedback, collaboration, or student projects.</p>
-          <p style="margin-bottom: 8px;"><strong>Location:</strong> Hazaribagh, Jharkhand, India</p>
-          <p style="margin-bottom: 8px;"><strong>Email:</strong> <a href="mailto:shivamsonuonlive@gmail.com" style="color: var(--red); font-weight: 600;">shivamsonuonlive@gmail.com</a></p>
-          <p style="margin-bottom: 8px;"><strong>GitHub:</strong> <a href="https://github.com/Shivam-Sonu24" target="_blank" rel="noopener noreferrer" style="color: var(--red); font-weight: 600;">github.com/Shivam-Sonu24</a></p>
-          <p><strong>LeetCode:</strong> <a href="https://leetcode.com/u/shivamsonu/" target="_blank" rel="noopener noreferrer" style="color: var(--red); font-weight: 600;">leetcode.com/u/shivamsonu</a></p>
+          <h3>Direct Channels</h3>
+          <p style="margin-bottom: 14px;">Hazaribagh, Jharkhand, India</p>
+          <p style="margin-bottom: 10px;">
+            <strong>Email:</strong>
+            <a href="mailto:shivamsonuonlive@gmail.com" style="color: var(--red); font-weight: 600;">shivamsonuonlive@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy="shivamsonuonlive@gmail.com">Copy</button>
+          </p>
+          <p style="margin-bottom: 8px;">
+            <strong>GitHub:</strong>
+            <a href="https://github.com/Shivam-Sonu24" target="_blank" rel="noopener noreferrer" style="color: var(--red); font-weight: 600;">github.com/Shivam-Sonu24</a>
+          </p>
+          <p style="margin-bottom: 8px;">
+            <strong>LeetCode:</strong>
+            <a href="https://leetcode.com/u/shivamsonu/" target="_blank" rel="noopener noreferrer" style="color: var(--red); font-weight: 600;">leetcode.com/u/shivamsonu</a>
+          </p>
+          <p>
+            <strong>YouTube:</strong>
+            <a href="#" data-coming-soon="YouTube channel" style="color: var(--red); font-weight: 600;">Coming soon</a>
+          </p>
         </div>
 
         <div class="card">
@@ -226,7 +300,7 @@
               <label for="message">Message</label>
               <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
             </div>
-            <p class="note">Your email is only used so I can reply if needed; no password or login is required.</p>
+            <p class="note">Used solely to respond to inquiries.</p>
             <button type="submit" class="btn btn-red">Send Message</button>
           </form>
         </div>
@@ -234,9 +308,12 @@
     </section>
   </main>
 
+  <button type="button" class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <footer>
     <div class="container">
-      © 2026 Shivam Sonu · Secondary School Student (Class 9) · Hosted on GitHub Pages
+      © 2026 Shivam Sonu · Student Portfolio · GitHub Pages
     </div>
   </footer>
 
