@@ -3,12 +3,336 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shivam Sonu | Academic &amp; Technical Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Shivam Sonu | Portfolio</title>
+  <style>
+    :root {
+      --red: #c8333c;
+      --red-dark: #a6262e;
+      --red-soft: #fdf2f2;
+      --dark: #111827;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --bg: #ffffff;
+      --line: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      font-size: 16.5px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+
+    /* Top Strip */
+    .topbar {
+      background: var(--dark);
+      color: #e5e7eb;
+      font-size: 0.85rem;
+      padding: 8px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .topbar a:hover { color: #fca5a5; }
+
+    /* Navbar */
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+      position: relative;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.28rem;
+      color: var(--dark);
+    }
+    .logo-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+    .menu-btn {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-weight: 700;
+      color: var(--dark);
+      cursor: pointer;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--red); font-weight: 700; }
+
+    /* Hero Banner */
+    .hero-wrap { padding: 26px 0 24px; }
+    .hero-card {
+      background: var(--red);
+      color: #fff;
+      border-radius: 42px 28px 28px 28px;
+      padding: 54px 50px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 22px 45px rgba(200, 51, 60, 0.22);
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 22px solid rgba(255, 255, 255, 0.08);
+      right: -70px;
+      bottom: -80px;
+      pointer-events: none;
+    }
+    .hero-eyebrow { font-size: 1.05rem; font-weight: 600; opacity: 0.92; margin-bottom: 10px; }
+    .hero-card h1 {
+      font-size: 2.8rem;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .hero-card p { font-size: 1.05rem; opacity: 0.94; max-width: 520px; margin-bottom: 26px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1.5px solid transparent;
+    }
+    .btn-white { background: #fff; color: var(--red); }
+    .btn-white:hover { background: var(--red-soft); transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.72); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-dark); }
+
+    .hero-media { display: flex; justify-content: center; position: relative; z-index: 2; }
+    .blob-frame {
+      width: 285px;
+      height: 310px;
+      background: #f3f4f6;
+      border-radius: 56% 44% 62% 38% / 48% 58% 42% 52%;
+      overflow: hidden;
+      border: 4px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24);
+    }
+    .blob-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    /* Editorial Sections */
+    section { padding: 50px 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: none; }
+    .section-head {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .section-tag {
+      color: var(--red);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 6px;
+    }
+    .section-title { font-size: 1.7rem; font-weight: 800; color: var(--dark); line-height: 1.25; }
+    .lead-copy p { color: var(--text); margin-bottom: 14px; max-width: 700px; }
+    .lead-copy p:last-child { margin-bottom: 0; }
+
+    /* Clean Rows */
+    .rows { display: flex; flex-direction: column; }
+    .row-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .row-item:first-child { padding-top: 0; }
+    .row-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .row-item h3 { font-size: 1.08rem; color: var(--dark); margin-bottom: 6px; }
+    .row-item p { color: var(--muted); font-size: 0.96rem; max-width: 680px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .tag {
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--dark);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .tag-red { background: var(--red-soft); border-color: #fecaca; color: var(--red-dark); }
+
+    /* Project Rows */
+    .project-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .project-row:first-child { padding-top: 0; }
+    .project-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .project-row h3 { font-size: 1.1rem; color: var(--dark); margin-bottom: 4px; }
+    .project-row p { color: var(--muted); font-size: 0.96rem; max-width: 620px; }
+
+    /* Contact */
+    .contact-split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; }
+    .contact-line { margin-bottom: 12px; font-size: 0.97rem; }
+    .copy-btn {
+      margin-left: 8px;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--dark);
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--red); color: var(--red); }
+    form { display: flex; flex-direction: column; gap: 14px; }
+    label { font-size: 0.88rem; font-weight: 700; display: block; margin-bottom: 5px; color: var(--dark); }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      background: #fff;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--red); }
+    textarea { min-height: 120px; resize: vertical; }
+
+    /* Floating UI */
+    .to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: none;
+      background: var(--dark);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 40;
+    }
+    .to-top.show { opacity: 1; pointer-events: auto; }
+    .to-top:hover { background: var(--red); transform: translateY(-2px); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--dark);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      background: var(--dark);
+      color: #9ca3af;
+      text-align: center;
+      padding: 24px 0;
+      font-size: 0.9rem;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-card, .section-head, .contact-split { grid-template-columns: 1fr; }
+      .hero-card { padding: 38px 26px; text-align: center; }
+      .hero-card h1 { font-size: 2.2rem; }
+      .hero-card p { margin: 0 auto 24px; }
+      .hero-btns { justify-content: center; }
+      .hero-media { order: -1; }
+      .blob-frame { width: 225px; height: 250px; }
+      .project-row { flex-direction: column; align-items: flex-start; }
+      .menu-btn { display: inline-flex; align-items: center; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 68px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        padding: 14px 22px;
+        gap: 12px;
+      }
+      .nav-links.open { display: flex; }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Top Strip (No phone number) -->
   <div class="topbar">
     <div class="container topbar-inner">
       <div>Hazaribagh, Jharkhand, India</div>
@@ -19,12 +343,11 @@
         <span>·</span>
         <a href="https://leetcode.com/u/shivamsonu/" target="_blank" rel="noopener noreferrer">LeetCode</a>
         <span>·</span>
-        <a href="#" data-coming-soon="YouTube" aria-label="YouTube channel coming soon">YouTube</a>
+        <a href="#" data-coming-soon="YouTube">YouTube</a>
       </div>
     </div>
   </div>
 
-  <!-- Navbar -->
   <header>
     <div class="container">
       <nav>
@@ -33,9 +356,8 @@
         <div class="nav-links" id="navLinks">
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
-          <a href="#practice">Practice</a>
           <a href="#projects">Projects</a>
-          <a href="#hobbies">Interests</a>
+          <a href="#interests">Interests</a>
           <a href="#contact">Contact</a>
         </div>
       </nav>
@@ -43,20 +365,19 @@
   </header>
 
   <main class="container">
-    <!-- Red Rounded Hero Card -->
     <div class="hero-wrap">
       <div class="hero-card">
         <div>
           <div class="hero-eyebrow">Hi, I'm Shivam Sonu,</div>
-          <h1>A Student Focused on Quantitative &amp; Computational Craft</h1>
+          <h1>Analytical Thinker &amp; Coding Enthusiast</h1>
           <p>
-            Student from Hazaribagh working across Python, C++, structured problem solving,
-            clean front-end interfaces, and visual editing.
+            Focused on Python, C++, structured problem solving, and clean web interfaces—guided
+            by clarity, precision, and disciplined execution.
           </p>
           <div class="hero-btns">
             <a href="https://github.com/Shivam-Sonu24" target="_blank" rel="noopener noreferrer" class="btn btn-white">GitHub →</a>
             <a href="https://leetcode.com/u/shivamsonu/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LeetCode</a>
-            <a href="#" data-coming-soon="YouTube" class="btn btn-ghost">YouTube (Soon)</a>
+            <a href="#" data-coming-soon="YouTube" class="btn btn-ghost">YouTube</a>
           </div>
         </div>
         <div class="hero-media">
@@ -67,225 +388,128 @@
       </div>
     </div>
 
-    <!-- About Me -->
     <section id="about">
-      <div class="section-tag">Overview</div>
-      <h2 class="section-title">Disciplined Inquiry Over Shortcuts</h2>
-      <div class="card">
-        <p style="margin-bottom: 12px;">
-          I am a student based in Hazaribagh, Jharkhand, approaching technical work with the same
-          patience I bring to mathematical reasoning: establishing definitions, testing edge
-          cases, and documenting what actually holds up.
-        </p>
-        <p style="margin-bottom: 12px;">
-          My core foundation sits in Python for scripting and algorithmic drills, complemented by
-          ongoing study in C++ to build stronger mental models of memory, control flow, and
-          compilation.
-        </p>
-        <p>
-          Beyond code, I invest time in deliberate typing accuracy, structured note-taking, and
-          clear visual presentation so ideas remain easy to verify.
-        </p>
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Profile</div>
+          <h2 class="section-title">Approach &amp; Focus</h2>
+        </div>
+        <div class="lead-copy">
+          <p>
+            I approach programming and technical study through first principles—breaking complex
+            questions into verifiable steps, testing edge cases, and keeping solutions concise.
+          </p>
+          <p>
+            Based in Hazaribagh, Jharkhand, I balance academic studies in mathematics and science
+            with consistent hands-on work in Python, C++, and front-end fundamentals.
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- Skills -->
     <section id="skills">
-      <div class="section-tag">Capabilities</div>
-      <h2 class="section-title">Technical &amp; Creative Foundations</h2>
-      <p class="section-sub">
-        Tools and disciplines I use regularly to prototype ideas, verify logic, and communicate clearly.
-      </p>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Languages &amp; Logic</h3>
-          <p>
-            Writing readable scripts, working through data structures, and building comfort with
-            lower-level semantics in C++.
-          </p>
-          <div class="tags">
-            <span class="tag tag-red">Python</span>
-            <span class="tag">C++ (In Progress)</span>
-            <span class="tag">Algorithmic Thinking</span>
-          </div>
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Capabilities</div>
+          <h2 class="section-title">Skills &amp; Tools</h2>
         </div>
-        <div class="card">
-          <h3>Interface &amp; Tooling</h3>
-          <p>
-            Structuring semantic static pages, organizing multi-file assets, and maintaining clean
-            versioned repositories.
-          </p>
-          <div class="tags">
-            <span class="tag">HTML5</span>
-            <span class="tag">CSS3</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">VS Code</span>
-            <span class="tag">GitHub</span>
+        <div class="rows">
+          <div class="row-item">
+            <h3>Programming &amp; Logic</h3>
+            <p>Problem decomposition, clean scripting, and algorithmic reasoning.</p>
+            <div class="tags">
+              <span class="tag tag-red">Python</span>
+              <span class="tag">C++</span>
+              <span class="tag">Problem Solving</span>
+              <span class="tag">LeetCode</span>
+            </div>
           </div>
-        </div>
-        <div class="card">
-          <h3>Editorial &amp; Media</h3>
-          <p>
-            Shaping pacing, hierarchy, and visual clarity so technical explanations and short-form
-            edits stay focused.
-          </p>
-          <div class="tags">
-            <span class="tag tag-red">Video Editing</span>
-            <span class="tag">Technical Writing</span>
-            <span class="tag">YouTube (Planned)</span>
+          <div class="row-item">
+            <h3>Web &amp; Workflow</h3>
+            <p>Lightweight, responsive interfaces and structured repository management.</p>
+            <div class="tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">VS Code</span>
+              <span class="tag">GitHub</span>
+            </div>
+          </div>
+          <div class="row-item">
+            <h3>Creative Media</h3>
+            <p>Focused pacing and clean visual presentation.</p>
+            <div class="tags">
+              <span class="tag tag-red">Video Editing</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Practice -->
-    <section id="practice">
-      <div class="section-tag">Consistency</div>
-      <h2 class="section-title">Deliberate Practice</h2>
-      <p class="section-sub">
-        Progress here is measured by repeatability—small, verifiable habits maintained over time.
-      </p>
-      <div class="grid-2">
-        <div class="card">
-          <h3>LeetCode Problem Sets</h3>
-          <p>
-            Practicing analytical decomposition, boundary conditions, and time-complexity trade-offs
-            through regular problem solving.
-          </p>
-          <div style="margin-top: 16px;">
-            <a href="https://leetcode.com/u/shivamsonu/" target="_blank" rel="noopener noreferrer" class="btn btn-red">Open LeetCode</a>
-          </div>
-        </div>
-        <div class="card">
-          <h3>TypingClub Curriculum</h3>
-          <p>
-            Advancing through a 600-lesson progression with strict emphasis on posture, accuracy,
-            and zero-look consistency.
-          </p>
-          <div class="tags">
-            <span class="tag">600 Lessons</span>
-            <span class="tag">Accuracy First</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects -->
     <section id="projects">
-      <div class="section-tag">Selected Work</div>
-      <h2 class="section-title">Builds &amp; Upcoming Releases</h2>
-      <p class="section-sub">
-        A mix of active browser utilities and staged slots for upcoming publications.
-      </p>
-      <div class="filter-bar" role="group" aria-label="Filter projects">
-        <button type="button" class="chip active" data-filter="all">All</button>
-        <button type="button" class="chip" data-filter="web">Web</button>
-        <button type="button" class="chip" data-filter="code">Python / C++</button>
-        <button type="button" class="chip" data-filter="media">YouTube</button>
-      </div>
-      <div class="grid-2">
-        <div class="card project-card" data-category="web">
-          <h3>Binary &amp; Number Toolkit</h3>
-          <p>
-            Browser-based base conversion and bitwise exploration utility being refined for cleaner
-            state handling and UI polish.
-          </p>
-          <div class="tags">
-            <span class="tag">HTML / CSS / JS</span>
-            <span class="tag">Refinement Stage</span>
-          </div>
-          <div style="margin-top: 16px;">
-            <a href="#" data-coming-soon="Binary Toolkit link" class="btn btn-red">Link Coming Soon</a>
-          </div>
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Work</div>
+          <h2 class="section-title">Selected Projects</h2>
         </div>
-        <div class="card project-card" data-category="code">
-          <h3>Computational Mini-Tools</h3>
-          <p>
-            Planned repository slot for self-contained Python and C++ utilities focused on clarity,
-            tests, and documentation.
-          </p>
-          <div class="tags">
-            <span class="tag">Python / C++</span>
-            <span class="tag">Staged</span>
+        <div class="rows">
+          <div class="project-row">
+            <div>
+              <h3>Binary &amp; Number System Toolkit</h3>
+              <p>Browser-based utility for base conversion and bitwise operations.</p>
+            </div>
+            <a href="#" data-coming-soon="Project link" class="btn btn-red">Coming Soon</a>
           </div>
-          <div style="margin-top: 16px;">
-            <a href="#" data-coming-soon="Practice Scripts link" class="btn btn-red">Coming Soon</a>
-          </div>
-        </div>
-        <div class="card project-card" data-category="media">
-          <h3>YouTube Channel</h3>
-          <p>
-            Upcoming video archive for walkthroughs, mathematical intuition, and edited learning
-            notes once the channel launches.
-          </p>
-          <div class="tags">
-            <span class="tag tag-red">YouTube</span>
-            <span class="tag">Pre-Launch</span>
-          </div>
-          <div style="margin-top: 16px;">
-            <a href="#" data-coming-soon="YouTube channel" class="btn btn-red">Channel Coming Soon</a>
+          <div class="project-row">
+            <div>
+              <h3>Upcoming Releases</h3>
+              <p>New Python, C++, and web utilities published as they are completed.</p>
+            </div>
+            <a href="https://github.com/Shivam-Sonu24" target="_blank" rel="noopener noreferrer" class="btn btn-red">View GitHub</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Hobbies & Goals -->
-    <section id="hobbies">
-      <div class="section-tag">Perspective</div>
-      <h2 class="section-title">Interests &amp; Long-Term Standards</h2>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Intellectual Pursuits</h3>
-          <p style="margin-bottom: 12px;">
-            Areas that keep pattern recognition sharp outside standard coursework:
-          </p>
-          <div class="tags">
-            <span class="tag tag-red">Mathematics &amp; Proofs</span>
-            <span class="tag">Chess</span>
-            <span class="tag">Reading</span>
-            <span class="tag">Logic Puzzles</span>
-            <span class="tag">Systems Experiments</span>
-          </div>
+    <section id="interests">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Interests</div>
+          <h2 class="section-title">Beyond Code</h2>
         </div>
-        <div class="card">
-          <h3>Direction</h3>
-          <p>
-            My aim is to build durable intellectual habits—honest documentation, calm debugging,
-            and strong fundamentals—so whatever technical or academic track I pursue later starts
-            from solid ground.
-          </p>
+        <div class="tags" style="margin-top: 0;">
+          <span class="tag tag-red">Mathematics</span>
+          <span class="tag">Chess</span>
+          <span class="tag">Reading</span>
+          <span class="tag">Logic Puzzles</span>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
     <section id="contact">
-      <div class="section-tag">Correspondence</div>
-      <h2 class="section-title">Get in Touch</h2>
-      <div class="contact-grid">
-        <div class="card">
-          <h3>Direct Channels</h3>
-          <p style="margin-bottom: 14px;">Hazaribagh, Jharkhand, India</p>
-          <p style="margin-bottom: 10px;">
-            <strong>Email:</strong>
-            <a href="mailto:shivamsonuonlive@gmail.com" style="color: var(--red); font-weight: 600;">shivamsonuonlive@gmail.com</a>
-            <button type="button" class="copy-btn" data-copy="shivamsonuonlive@gmail.com">Copy</button>
-          </p>
-          <p style="margin-bottom: 8px;">
-            <strong>GitHub:</strong>
-            <a href="https://github.com/Shivam-Sonu24" target="_blank" rel="noopener noreferrer" style="color: var(--red); font-weight: 600;">github.com/Shivam-Sonu24</a>
-          </p>
-          <p style="margin-bottom: 8px;">
-            <strong>LeetCode:</strong>
-            <a href="https://leetcode.com/u/shivamsonu/" target="_blank" rel="noopener noreferrer" style="color: var(--red); font-weight: 600;">leetcode.com/u/shivamsonu</a>
-          </p>
-          <p>
-            <strong>YouTube:</strong>
-            <a href="#" data-coming-soon="YouTube channel" style="color: var(--red); font-weight: 600;">Coming soon</a>
-          </p>
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Contact</div>
+          <h2 class="section-title">Get in Touch</h2>
         </div>
+        <div class="contact-split">
+          <div>
+            <p class="contact-line"><strong>Location:</strong> Hazaribagh, Jharkhand, India</p>
+            <p class="contact-line">
+              <strong>Email:</strong>
+              <a href="mailto:shivamsonuonlive@gmail.com" style="color: var(--red); font-weight: 600;">shivamsonuonlive@gmail.com</a>
+              <button type="button" class="copy-btn" data-copy="shivamsonuonlive@gmail.com">Copy</button>
+            </p>
+            <p class="contact-line">
+              <strong>GitHub:</strong>
+              <a href="https://github.com/Shivam-Sonu24" target="_blank" rel="noopener noreferrer" style="color: var(--red); font-weight: 600;">github.com/Shivam-Sonu24</a>
+            </p>
+            <p class="contact-line">
+              <strong>YouTube:</strong>
+              <a href="#" data-coming-soon="YouTube" style="color: var(--red); font-weight: 600;">Coming soon</a>
+            </p>
+          </div>
 
-        <div class="card">
           <form action="https://formsubmit.co/64f7c6e9371e5bfd3f38ecd2629dc642" method="POST">
             <input type="hidden" name="_subject" value="New message from Shivam Sonu Portfolio!" />
             <div>
@@ -300,7 +524,6 @@
               <label for="message">Message</label>
               <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
             </div>
-            <p class="note">Used solely to respond to inquiries.</p>
             <button type="submit" class="btn btn-red">Send Message</button>
           </form>
         </div>
@@ -312,11 +535,98 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <footer>
-    <div class="container">
-      © 2026 Shivam Sonu · Student Portfolio · GitHub Pages
-    </div>
+    <div class="container">© 2026 Shivam Sonu</div>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const toastEl = document.getElementById("toast");
+      let toastTimer;
+
+      const showToast = (msg) => {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+      };
+
+      const profileImg = document.querySelector(".blob-frame img");
+      if (profileImg) {
+        profileImg.addEventListener("error", () => {
+          profileImg.style.display = "none";
+        });
+      }
+
+      const menuBtn = document.querySelector(".menu-btn");
+      const navLinks = document.getElementById("navLinks");
+      if (menuBtn && navLinks) {
+        menuBtn.addEventListener("click", () => {
+          const open = navLinks.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", String(open));
+        });
+        navLinks.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            navLinks.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      document.querySelectorAll("a[data-coming-soon]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          showToast("Coming soon.");
+        });
+      });
+
+      document.querySelectorAll(".copy-btn[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const text = btn.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast("Email copied.");
+          } catch {
+            showToast(text);
+          }
+        });
+      });
+
+      const sections = document.querySelectorAll("main section[id]");
+      const navMap = new Map(
+        Array.from(document.querySelectorAll('.nav-links a[href^="#"]')).map((a) => [
+          a.getAttribute("href").slice(1),
+          a,
+        ])
+      );
+      if ("IntersectionObserver" in window && sections.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              navMap.forEach((el) => el.classList.remove("active"));
+              const activeLink = navMap.get(entry.target.id);
+              if (activeLink) activeLink.classList.add("active");
+            });
+          },
+          { rootMargin: "-35% 0px -55% 0px" }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      const toTop = document.getElementById("toTop");
+      if (toTop) {
+        window.addEventListener(
+          "scroll",
+          () => toTop.classList.toggle("show", window.scrollY > 360),
+          { passive: true }
+        );
+        toTop.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+        });
+      }
+    });
+  </script>
 </body>
 </html>
